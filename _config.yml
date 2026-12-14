@@ -1,0 +1,70 @@
+# Garden Stories - Jekyll Configuration
+# Repository: https://github.com/gardenstoriesdanielmatuk/garden-stories
+# Live URL:   https://gardenstoriesdanielmatuk.github.io/garden-stories/
+
+title: "Garden Stories"
+tagline: "Gardening stories, practical observations, and lessons learned along the way"
+description: >-
+  Gardening stories, practical observations, and lessons learned along the way.
+  A personal collection of articles about growing, learning, and enjoying the garden.
+
+url: "https://gardenstoriesdanielmatuk.github.io"
+baseurl: "/garden-stories"
+lang: "en-US"
+timezone: "America/New_York"
+
+# Primary Author Identity
+author:
+  name: "Daniel Matuk"
+
+# Clean, descriptive article URLs
+permalink: /stories/:year/:month/:day/:title/
+
+# Markdown & Build Settings
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  hard_wrap: false
+  auto_ids: true
+
+# GitHub Pages-compatible plugins
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
+
+# RSS / Atom Feed settings (jekyll-feed)
+feed:
+  path: feed.xml
+  posts_limit: 25
+  excerpt_only: false
+
+# Default front matter for posts and pages
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      author: "Daniel Matuk"
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: "page"
+      author: "Daniel Matuk"
+
+# Keep non-site files out of the compiled _site output
+exclude:
+  - _templates
+  - _drafts
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
+  - .github
+  - .gitignore
+  - .sass-cache
+  - .jekyll-cache
+  - node_modules

@@ -1,0 +1,72 @@
+---
+layout: default
+title: "Categories"
+description: "Browse Garden Stories articles by category. Gardening observations, growing notes, and essays by Daniel Matuk."
+permalink: /categories/
+---
+<div class="container container-narrow">
+  <header class="archive-header">
+    <h1 class="page-title">Categories</h1>
+    <p class="page-subtitle">Browse published stories grouped by topic.</p>
+    <nav class="archive-switch" aria-label="Archive views">
+      <a class="switch-link" href="{{ '/stories/' | relative_url }}">By Date</a>
+      <a class="switch-link is-active" href="{{ '/categories/' | relative_url }}" aria-current="page">By Category</a>
+    </nav>
+  </header>
+
+  {% if site.categories.size > 0 %}
+    {% assign sorted_categories = site.categories | sort %}
+    <nav class="category-index" aria-label="Category index">
+      <ul class="category-index-list">
+        {% for category in sorted_categories %}
+          {% assign cat_name = category[0] %}
+          {% assign cat_posts = category[1] %}
+          <li>
+            <a href="#{{ cat_name | slugify }}">
+              <span>{{ cat_name }}</span>
+              <span class="category-count">({{ cat_posts.size }})</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    {% for category in sorted_categories %}
+      {% assign cat_name = category[0] %}
+      {% assign cat_posts = category[1] %}
+      <section class="archive-group" id="{{ cat_name | slugify }}" aria-labelledby="cat-heading-{{ cat_name | slugify }}">
+        <h2 id="cat-heading-{{ cat_name | slugify }}" class="archive-group-title">{{ cat_name }}</h2>
+        <ol class="archive-list">
+          {% for post in cat_posts %}
+            <li class="archive-item">
+              <article class="archive-entry">
+                <div class="archive-entry-date">
+                  <time datetime="{{ post.date | date_to_xmlschema }}">
+                    {{ post.date | date: "%b %-d, %Y" }}
+                  </time>
+                </div>
+                <div class="archive-entry-body">
+                  <h3 class="archive-entry-title">
+                    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+                  </h3>
+                  {% if post.description %}
+                    <p class="archive-entry-excerpt">{{ post.description }}</p>
+                  {% elsif post.excerpt %}
+                    <p class="archive-entry-excerpt">{{ post.excerpt | strip_html | truncatewords: 24 }}</p>
+                  {% endif %}
+                </div>
+              </article>
+            </li>
+          {% endfor %}
+        </ol>
+      </section>
+    {% endfor %}
+  {% else %}
+    <section class="empty-state">
+      <p class="empty-state-lead">No categories are active yet.</p>
+      <p class="empty-state-note">
+        Categories will populate automatically once articles with front matter <code>categories</code> are published in <code>_posts/</code>.
+      </p>
+    </section>
+  {% endif %}
+</div>

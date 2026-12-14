@@ -1,0 +1,63 @@
+---
+layout: default
+title: "Stories"
+description: "Chronological archive of gardening articles, observations, and essays written by Daniel Matuk for Garden Stories."
+permalink: /stories/
+---
+<div class="container container-narrow">
+  <header class="archive-header">
+    <h1 class="page-title">Stories</h1>
+    <p class="page-subtitle">A chronological archive of published articles by {{ site.author.name }}.</p>
+    <nav class="archive-switch" aria-label="Archive views">
+      <a class="switch-link is-active" href="{{ '/stories/' | relative_url }}" aria-current="page">By Date</a>
+      <a class="switch-link" href="{{ '/categories/' | relative_url }}">By Category</a>
+    </nav>
+  </header>
+
+  {% if site.posts.size > 0 %}
+    {% assign posts_by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+    {% for year_group in posts_by_year %}
+      <section class="archive-group" aria-labelledby="year-{{ year_group.name }}">
+        <h2 id="year-{{ year_group.name }}" class="archive-group-title">{{ year_group.name }}</h2>
+        <ol class="archive-list">
+          {% for post in year_group.items %}
+            <li class="archive-item">
+              <article class="archive-entry">
+                <div class="archive-entry-date">
+                  <time datetime="{{ post.date | date_to_xmlschema }}">
+                    {{ post.date | date: "%b %-d" }}
+                  </time>
+                </div>
+                <div class="archive-entry-body">
+                  <h3 class="archive-entry-title">
+                    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+                  </h3>
+                  {% if post.description %}
+                    <p class="archive-entry-excerpt">{{ post.description }}</p>
+                  {% elsif post.excerpt %}
+                    <p class="archive-entry-excerpt">{{ post.excerpt | strip_html | truncatewords: 24 }}</p>
+                  {% endif %}
+                  {% if post.categories.size > 0 %}
+                    <p class="archive-entry-cats">
+                      {% for cat in post.categories %}
+                        {% assign cat_slug = cat | slugify %}
+                        <a href="{{ '/categories/#' | append: cat_slug | relative_url }}">{{ cat }}</a>{% unless forloop.last %}, {% endunless %}
+                      {% endfor %}
+                    </p>
+                  {% endif %}
+                </div>
+              </article>
+            </li>
+          {% endfor %}
+        </ol>
+      </section>
+    {% endfor %}
+  {% else %}
+    <section class="empty-state">
+      <p class="empty-state-lead">No stories have been published yet.</p>
+      <p class="empty-state-note">
+        Published Markdown articles added to <code>_posts/</code> will appear here automatically in chronological order.
+      </p>
+    </section>
+  {% endif %}
+</div>
