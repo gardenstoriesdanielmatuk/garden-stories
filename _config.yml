@@ -12,6 +12,7 @@ url: "https://gardenstoriesdanielmatuk.github.io"
 baseurl: "/garden-stories"
 lang: "en-US"
 timezone: "America/New_York"
+future: true
 
 # Primary Author Identity
 author:
