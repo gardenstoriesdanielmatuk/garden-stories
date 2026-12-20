@@ -1,0 +1,100 @@
+---
+layout: default
+---
+<div class="container">
+  <section class="home-intro" aria-labelledby="publication-heading">
+    <p class="eyebrow">A Personal Gardening Publication</p>
+    <h1 id="publication-heading" class="home-title">{{ site.title }}</h1>
+    <p class="home-description">{{ site.description }}</p>
+    <p class="home-meta">
+      Written by <a href="{{ '/about/' | relative_url }}">{{ site.author.name }}</a>
+      <span class="meta-sep" aria-hidden="true">/</span>
+      <a href="{{ '/about/' | relative_url }}">About this publication</a>
+    </p>
+  </section>
+
+  {% if site.posts.size > 0 %}
+    {% assign featured_post = site.posts.first %}
+    <section class="featured-story" aria-labelledby="featured-heading">
+      <h2 id="featured-heading" class="section-label">Latest Story</h2>
+      <article class="lead-article">
+        <div class="article-meta">
+          <time datetime="{{ featured_post.date | date_to_xmlschema }}">
+            {{ featured_post.date | date: "%B %-d, %Y" }}
+          </time>
+          {% if featured_post.categories.size > 0 %}
+            <span class="meta-sep" aria-hidden="true">/</span>
+            <span class="article-categories">
+              {% for cat in featured_post.categories %}
+                {% assign cat_slug = cat | slugify %}
+                <a href="{{ '/categories/#' | append: cat_slug | relative_url }}">{{ cat }}</a>{% unless forloop.last %}, {% endunless %}
+              {% endfor %}
+            </span>
+          {% endif %}
+        </div>
+        <h3 class="lead-title">
+          <a href="{{ featured_post.url | relative_url }}">{{ featured_post.title }}</a>
+        </h3>
+        {% if featured_post.description %}
+          <p class="lead-excerpt">{{ featured_post.description }}</p>
+        {% elsif featured_post.excerpt %}
+          <p class="lead-excerpt">{{ featured_post.excerpt | strip_html | truncatewords: 36 }}</p>
+        {% endif %}
+        <p class="lead-byline">By {{ featured_post.author | default: site.author.name }}</p>
+      </article>
+    </section>
+
+    {% if site.posts.size > 1 %}
+      <section class="recent-stories" aria-labelledby="recent-heading">
+        <div class="section-header">
+          <h2 id="recent-heading" class="section-label">Recent Stories</h2>
+          <a class="section-link" href="{{ '/stories/' | relative_url }}">View full archive</a>
+        </div>
+        <ol class="story-list">
+          {% for post in site.posts offset:1 limit:10 %}
+            <li class="story-list-item">
+              <article class="story-entry">
+                <div class="story-entry-meta">
+                  <time datetime="{{ post.date | date_to_xmlschema }}">
+                    {{ post.date | date: "%B %-d, %Y" }}
+                  </time>
+                  {% if post.categories.size > 0 %}
+                    <span class="meta-sep" aria-hidden="true">/</span>
+                    <span class="article-categories">
+                      {% for cat in post.categories %}
+                        {% assign cat_slug = cat | slugify %}
+                        <a href="{{ '/categories/#' | append: cat_slug | relative_url }}">{{ cat }}</a>{% unless forloop.last %}, {% endunless %}
+                      {% endfor %}
+                    </span>
+                  {% endif %}
+                </div>
+                <h3 class="story-entry-title">
+                  <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+                </h3>
+                {% if post.description %}
+                  <p class="story-entry-excerpt">{{ post.description }}</p>
+                {% elsif post.excerpt %}
+                  <p class="story-entry-excerpt">{{ post.excerpt | strip_html | truncatewords: 28 }}</p>
+                {% endif %}
+              </article>
+            </li>
+          {% endfor %}
+        </ol>
+        {% if site.posts.size > 11 %}
+          <p class="archive-cta">
+            <a href="{{ '/stories/' | relative_url }}">Browse all {{ site.posts.size }} stories</a>
+          </p>
+        {% endif %}
+      </section>
+    {% endif %}
+  {% else %}
+    <section class="empty-state" aria-labelledby="forthcoming-heading">
+      <h2 id="forthcoming-heading" class="section-label">Stories</h2>
+      <p class="empty-state-lead">New gardening stories and observations will appear here as they are published.</p>
+      <p class="empty-state-note">
+        In the meantime, you can read more on the <a href="{{ '/about/' | relative_url }}">About page</a>
+        or subscribe via <a href="{{ '/feed.xml' | relative_url }}">RSS</a>.
+      </p>
+    </section>
+  {% endif %}
+</div>

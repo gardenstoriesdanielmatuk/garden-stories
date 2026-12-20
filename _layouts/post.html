@@ -1,0 +1,98 @@
+---
+layout: default
+---
+{% assign words = content | number_of_words %}
+{% assign reading_time = words | divided_by: 200 %}
+{% if reading_time < 1 %}{% assign reading_time = 1 %}{% endif %}
+
+<article class="article-page">
+  <div class="container container-narrow">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ '/stories/' | relative_url }}">&larr; All Stories</a>
+    </nav>
+
+    <header class="article-header">
+      {% if page.categories and page.categories.size > 0 %}
+        <p class="article-kicker">
+          {% for cat in page.categories %}
+            {% assign cat_slug = cat | slugify %}
+            <a href="{{ '/categories/#' | append: cat_slug | relative_url }}">{{ cat }}</a>{% unless forloop.last %}<span class="meta-sep" aria-hidden="true">/</span>{% endunless %}
+          {% endfor %}
+        </p>
+      {% endif %}
+
+      <h1 class="article-title">{{ page.title }}</h1>
+
+      {% if page.description %}
+        <p class="article-standfirst">{{ page.description }}</p>
+      {% endif %}
+
+      <div class="article-byline">
+        <span>By <a href="{{ '/about/' | relative_url }}">{{ page.author | default: site.author.name }}</a></span>
+        <span class="meta-sep" aria-hidden="true">/</span>
+        <time datetime="{{ page.date | date_to_xmlschema }}">
+          {{ page.date | date: "%B %-d, %Y" }}
+        </time>
+        <span class="meta-sep" aria-hidden="true">/</span>
+        <span>{{ reading_time }} min read</span>
+        {% if page.last_modified_at %}
+          <span class="meta-sep" aria-hidden="true">/</span>
+          <span>Updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%B %-d, %Y" }}</time></span>
+        {% endif %}
+      </div>
+    </header>
+
+    {% if page.image %}
+      {% assign img_src = page.image.path | default: page.image %}
+      {% assign img_alt = page.image.alt | default: page.title %}
+      {% assign img_caption = page.image.caption %}
+      <figure class="article-hero">
+        <img src="{{ img_src | relative_url }}" alt="{{ img_alt | escape }}" loading="eager" decoding="async">
+        {% if img_caption %}
+          <figcaption>{{ img_caption }}</figcaption>
+        {% endif %}
+      </figure>
+    {% endif %}
+
+    <div class="prose">
+      {{ content }}
+    </div>
+
+    {% if page.tags and page.tags.size > 0 %}
+      <footer class="article-tags" aria-label="Article tags">
+        <span class="tags-label">Topics:</span>
+        <ul class="tag-list">
+          {% for tag in page.tags %}
+            <li>{{ tag }}</li>
+          {% endfor %}
+        </ul>
+      </footer>
+    {% endif %}
+
+    <aside class="author-note" aria-label="About the author">
+      <p>
+        Written by <strong><a href="{{ '/about/' | relative_url }}">{{ page.author | default: site.author.name }}</a></strong>
+        for <a href="{{ '/' | relative_url }}">{{ site.title }}</a>, a personal collection of gardening stories, observations, and lessons learned along the way.
+      </p>
+    </aside>
+
+    {% if page.previous or page.next %}
+      <nav class="post-pagination" aria-label="Adjacent stories">
+        <div class="pagination-prev">
+          {% if page.previous %}
+            <span class="pagination-label">Previous Story</span>
+            <a href="{{ page.previous.url | relative_url }}">{{ page.previous.title }}</a>
+          {% endif %}
+        </div>
+        <div class="pagination-next">
+          {% if page.next %}
+            <span class="pagination-label">Next Story</span>
+            <a href="{{ page.next.url | relative_url }}">{{ page.next.title }}</a>
+          {% endif %}
+        </div>
+      </nav>
+    {% endif %}
+
+    {% include related-posts.html %}
+  </div>
+</article>
